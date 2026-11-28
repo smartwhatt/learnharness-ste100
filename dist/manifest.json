@@ -1,0 +1,10 @@
+{
+	"apiVersion": 1,
+	"id": "ste100-writing",
+	"name": "STE100 writing",
+	"version": "1.0.0",
+	"minAppVersion": "0.7.0",
+	"description": "Adds the ASD-STE100 Simplified Technical English standard to the prober, teacher and practice agents, so learner-facing prose stays short, active and plain.",
+	"author": "Smart Wattanapornmongkol",
+	"backend": "backend.cjs"
+}

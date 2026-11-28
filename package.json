@@ -1,0 +1,11 @@
+{
+	"name": "learnharness-ste100",
+	"version": "1.0.0",
+	"private": true,
+	"description": "ASD-STE100 writing standard for LearnHarness agents.",
+	"license": "MIT",
+	"type": "commonjs",
+	"scripts": {
+		"test": "node --test test/*.test.cjs"
+	}
+}
