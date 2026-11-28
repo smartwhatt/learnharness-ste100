@@ -1,5 +1,8 @@
 "use strict";
 
+// Derived from the asd-ste100 skill by Ege Chelebi (MIT).
+// https://github.com/woosal1337/blog/tree/main/videos/ep01-the-cure-for-ai-slop/asd-ste100
+
 // Port of the ASD-STE100 skill linter (score v2, shape v1) to plain CommonJS.
 // No dependencies. The plugin runs this on a model draft before the draft is
 // shown, so the model can fix the reported items.

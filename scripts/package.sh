@@ -7,6 +7,7 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/ste100-writing"
 cp -R dist "$stage/ste100-writing/dist"
+cp LICENSE NOTICE "$stage/ste100-writing/"
 mkdir -p dist-artifacts
 rm -f "dist-artifacts/ste100-writing-$version.zip"
 (cd "$stage" && zip -qr -X "$OLDPWD/dist-artifacts/ste100-writing-$version.zip" ste100-writing)

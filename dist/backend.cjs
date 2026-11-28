@@ -1,5 +1,8 @@
 "use strict";
 
+// Derived from the asd-ste100 skill by Ege Chelebi (MIT).
+// https://github.com/woosal1337/blog/tree/main/videos/ep01-the-cure-for-ai-slop/asd-ste100
+
 const { lint, format } = require("./lint.cjs");
 
 const TOOL_NAME = "ste100_check";

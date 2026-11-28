@@ -11,7 +11,7 @@ The tool runs a JavaScript port of the skill linter. It returns each violation w
 
 ## Install
 
-Download [the latest release](https://github.com/smartwhatt/learnharness-ste100/releases/latest). Use the `ste100-writing-1.1.0.zip` asset, not the "Source code" archives.
+Download [the latest release](https://github.com/smartwhatt/learnharness-ste100/releases/latest). Use the `ste100-writing-1.1.1.zip` asset, not the "Source code" archives.
 
 1. Unzip the archive into `<learning data>/plugins/`. It creates `ste100-writing/dist/`.
 2. Restart LearnHarness.
@@ -57,8 +57,18 @@ The tool card shows the score and the findings. A clean draft reports `Clean. Se
 - The plugin works at the prompt level. The agent can skip the tool call. LearnHarness has no public hook for model output, so the plugin cannot force a check or rewrite the reply.
 - The tool reports violations. It does not edit the draft.
 - The pass rule is strict: zero violations and zero shape issues. The tool reports the per-100-word rate for context.
-- The rules are a condensed, unofficial summary. See [NOTICE](NOTICE).
+- The rules are a condensed adaptation. See [Credit](#credit) and [NOTICE](NOTICE).
 - Tested against LearnHarness 0.7.0, plugin API 1.
+
+## Credit
+
+The writing rules and the linter come from Ege Chelebi's `asd-ste100` skill. He built it for [The cure for AI slop](https://www.chele.bi/videos/the-cure-for-ai-slop).
+
+- Source: [woosal1337/blog: videos/ep01-the-cure-for-ai-slop/asd-ste100](https://github.com/woosal1337/blog/tree/main/videos/ep01-the-cure-for-ai-slop/asd-ste100)
+- Author: [Ege Chelebi](https://www.chele.bi)
+- License: MIT, Copyright (c) 2026 Ege Chelebi
+
+This plugin adapts the skill to the LearnHarness plugin API. The rules and the linter scoring come from the skill. The tool interface and the LearnHarness integration are this project's work.
 
 ## Files
 
