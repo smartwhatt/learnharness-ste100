@@ -1,5 +1,9 @@
 "use strict";
 
+const { lint, format } = require("./lint.cjs");
+
+const TOOL_NAME = "ste100_check";
+
 // Additive system-prompt text. It never replaces the host prompt, model
 // settings, or built-in tools.
 const WRITING_STANDARD = [
@@ -37,13 +41,73 @@ const WRITING_STANDARD = [
   "- Give a real estimate in minutes or hours, not \"some work\".",
   "- Do not end with a recap or a closer.",
   "- When the learner asks for an explanation, explain in full and use headings.",
+  "",
+  "BEFORE YOU SEND",
+  "- Before you send a reply longer than 60 words, call ste100_check with the complete draft.",
+  "- Pass mode \"strict\" for a procedure or an error message. Use \"flavored\" for an explanation.",
+  "- Fix the reported items, then call ste100_check again. Stop after two checks.",
+  "- If items remain after the second check, send the best corrected draft.",
+  "- Do not mention the check, its score, or this standard in the reply.",
+  "- If the tool fails, send the draft without the check.",
 ].join("\n");
 
 exports.WRITING_STANDARD = WRITING_STANDARD;
+exports.TOOL_NAME = TOOL_NAME;
 
 exports.activate = function activate(context) {
-  return context.registerInstructions({
+  const disposeInstructions = context.registerInstructions({
     agents: ["prober", "teacher", "practice"],
     text: WRITING_STANDARD,
   });
+  const disposeTools = context.registerTools({
+    agents: ["prober", "teacher", "practice"],
+    create: () => [{
+      name: TOOL_NAME,
+      label: "STE100 check",
+      description: "Check a learner-facing draft against ASD-STE100 Simplified Technical English. Call this before you send any reply longer than 60 words. The tool returns word and shape violations with a fix hint. It does not edit the draft.",
+      parameters: {
+        type: "object",
+        properties: {
+          text: {
+            type: "string",
+            minLength: 1,
+            maxLength: 20000,
+            description: "The complete draft reply, including markdown.",
+          },
+          mode: {
+            type: "string",
+            enum: ["flavored", "strict"],
+            description: "flavored for explanations, strict for procedures and error messages.",
+          },
+        },
+        required: ["text"],
+        additionalProperties: false,
+      },
+      execute: async (_toolCallId, input, signal) => {
+        if (signal && signal.aborted) throw new Error("STE100 check cancelled");
+        if (!input || typeof input.text !== "string" || !input.text.trim()) throw new Error("text must be a nonempty string");
+        if (input.text.length > 20000) throw new Error("text must be at most 20000 characters");
+        const mode = input.mode === undefined ? "flavored" : input.mode;
+        if (mode !== "flavored" && mode !== "strict") throw new Error("mode must be flavored or strict");
+        const report = lint(input.text, mode);
+        return {
+          content: [{ type: "text", text: format(report) }],
+          details: {
+            ok: report.ok,
+            mode: report.mode,
+            words: report.words,
+            total: report.total,
+            per100w: report.per100w,
+            target: report.target,
+            shapeTotal: report.shapeTotal,
+            findings: report.findings,
+          },
+        };
+      },
+    }],
+  });
+  return () => {
+    disposeTools();
+    disposeInstructions();
+  };
 };

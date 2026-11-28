@@ -1,8 +1,13 @@
 # STE100 writing
 
-A LearnHarness plugin that adds the ASD-STE100 Simplified Technical English standard to the system prompt of the `prober`, `teacher` and `practice` agents.
+A LearnHarness plugin for ASD-STE100 Simplified Technical English. It makes the `prober`, `teacher` and `practice` agents write in that standard and gives them a checker for their own draft.
 
-The agent then writes shorter sentences, uses active voice and plain words, and starts a reply with the next action. The plugin does not block, lint, or rewrite model output. It adds one instruction block. The host keeps its own prompt, model settings and tools.
+The plugin has two parts:
+
+- One system-prompt block with the writing rules.
+- One tool, `ste100_check`. The rules tell the agent to call it before it sends a reply longer than 60 words.
+
+The tool runs a JavaScript port of the skill linter. It returns each violation with the offending phrase and a fix hint. The agent fixes the items and calls the tool again. The rules cap the loop at two checks.
 
 ## Install
 
@@ -24,15 +29,10 @@ plugins/ste100-writing/
   dist/
     manifest.json
     backend.cjs
+    lint.cjs
 ```
 
 Do not add a nested `dist/ste100-writing/` layer. Keep any sibling `data/` directory when you update the plugin.
-
-## Verify
-
-1. Open a teaching session.
-2. Ask a question that needs a procedure, for example "How do I export a chat?".
-3. Check that the reply puts the action in the first line and numbers the steps.
 
 ## What it changes
 
@@ -41,14 +41,30 @@ Do not add a nested `dist/ste100-writing/` layer. Keep any sibling `data/` direc
 | `prober` | Probe questions use plain words and one question per sentence. |
 | `teacher` | Explanations use the reply shape: answer first, then detail. |
 | `practice` | Practice prompts use short instructions and explicit conditions. |
+| All three | `ste100_check` is available. The agent should call it before it sends a reply longer than 60 words. |
 
-The prompt text is in `dist/backend.cjs` as `WRITING_STANDARD`. Edit it there, restart LearnHarness, and the next turn uses the new text.
+## Verify
+
+1. Open a teaching session.
+2. Ask for a procedure with at least three steps.
+3. Check that the reply puts the action in the first line, numbers the steps, and has no closer.
+
+The tool card shows the score and the findings. A clean draft reports `Clean. Send the draft.`
 
 ## Limits
 
-- The plugin changes prompt text only. It cannot guarantee that every sentence obeys the standard.
+- The plugin works at the prompt level. The agent can skip the tool call. LearnHarness has no public hook for model output, so the plugin cannot force a check or rewrite the reply.
+- The tool reports violations. It does not edit the draft.
+- The pass rule is strict: zero violations and zero shape issues. The tool reports the per-100-word rate for context.
 - The rules are a condensed, unofficial summary. See [NOTICE](NOTICE).
 - Tested against LearnHarness 0.7.0, plugin API 1.
+
+## Files
+
+- `dist/backend.cjs` holds `WRITING_STANDARD` and the tool definition.
+- `dist/lint.cjs` holds the linter port (score v2, shape v1).
+
+Edit a file, restart LearnHarness, and the next turn uses the new text.
 
 ## License
 
