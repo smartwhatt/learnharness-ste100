@@ -11,10 +11,11 @@ The tool runs a JavaScript port of the skill linter. It returns each violation w
 
 ## Install
 
-1. Copy the contents of `dist/` into `<learning data>/plugins/ste100-writing/dist/`.
-2. Open LearnHarness, then open Settings → Community plugins.
-3. Click Refresh.
-4. Enable **STE100 writing**.
+Download [the latest release](https://github.com/smartwhatt/learnharness-ste100/releases/latest). Use the `ste100-writing-1.1.0.zip` asset, not the "Source code" archives.
+
+1. Unzip the archive into `<learning data>/plugins/`. It creates `ste100-writing/dist/`.
+2. Restart LearnHarness.
+3. Open Settings → Community plugins, then enable **STE100 writing**.
 
 On macOS the plugins directory is:
 
@@ -22,7 +23,7 @@ On macOS the plugins directory is:
 ~/Library/Application Support/LearnHarness/data/plugins
 ```
 
-The installed layout must be:
+The archive produces this layout:
 
 ```text
 plugins/ste100-writing/
@@ -63,6 +64,7 @@ The tool card shows the score and the findings. A clean draft reports `Clean. Se
 
 - `dist/backend.cjs` holds `WRITING_STANDARD` and the tool definition.
 - `dist/lint.cjs` holds the linter port (score v2, shape v1).
+- `scripts/package.sh` builds the release archive in `dist-artifacts/`.
 
 Edit a file, restart LearnHarness, and the next turn uses the new text.
 
