@@ -91,6 +91,11 @@ test("scores match the reference linter on the same draft", () => {
   assert.equal(report.total, 3);
 });
 
+test("a possessive is not a contraction", () => {
+  const report = lint("The host's loader works. Don't skip it.", "flavored");
+  assert.equal(report.violations.contraction, 1);
+});
+
 test("the standard stays within the system-prompt budget", () => {
   const words = plugin.WRITING_STANDARD.split(/\s+/).filter(Boolean);
   assert.ok(words.length < 600, `Expected fewer than 600 words, got ${words.length}`);

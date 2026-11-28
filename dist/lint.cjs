@@ -216,7 +216,9 @@ function lint(raw, mode = "flavored") {
   violations.semicolon = semicolons.length ? (text.match(/;/g) || []).length : 0;
   for (const i of semicolons) findings.push({ rule: "semicolon", match: ";", excerpt: excerptAt(text, i, 1), hint: HINTS.semicolon });
 
-  const contraction = /\b\w+['’](?:t|re|ve|ll|d|s|m)\b/g;
+  // Explicit forms only. A possessive such as "the host's loader" is not a
+  // contraction, and a blanket 's match would flag it.
+  const contraction = /\b(?:i'm|you're|we're|they're|it's|that's|there's|what's|he's|she's|who's|i've|we've|they've|you've|could've|would've|should've|i'll|you'll|he'll|she'll|we'll|they'll|it'll|i'd|you'd|he'd|she'd|we'd|they'd|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|haven't|hasn't|hadn't|won't|wouldn't|can't|couldn't|shouldn't|mustn't|let's)\b/gi;
   violations.contraction = (text.match(contraction) || []).length;
   findings.push(...collect(text, "contraction", contraction, 3));
 
