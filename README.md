@@ -11,7 +11,7 @@ The tool runs a JavaScript port of the skill linter. It returns each violation w
 
 ## Install
 
-Download [the latest release](https://github.com/smartwhatt/learnharness-ste100/releases/latest). Use the `ste100-writing-1.1.1.zip` asset, not the "Source code" archives.
+Download [the latest release](https://github.com/smartwhatt/learnharness-ste100/releases/latest). Use the `ste100-writing-1.1.2.zip` asset, not the "Source code" archives.
 
 1. Unzip the archive into `<learning data>/plugins/`. It creates `ste100-writing/dist/`.
 2. Restart LearnHarness.
@@ -43,6 +43,17 @@ Do not add a nested `dist/ste100-writing/` layer. Keep any sibling `data/` direc
 | `teacher` | Explanations use the reply shape: answer first, then detail. |
 | `practice` | Practice prompts use short instructions and explicit conditions. |
 | All three | `ste100_check` is available. The agent should call it before it sends a reply longer than 60 words. |
+
+## How it composes
+
+The host adds the block to the end of its own system prompt for the three agents. It does not replace the built-in teaching method, voice, formatting guide, or tool rules. The host rebuilds the prompt each turn.
+
+The block opens with a precedence rule: on a conflict, the teaching method wins. The reply rules then keep the common conflicts out:
+
+- The first line holds the next move. For a Socratic step, that move is the question.
+- An announced tool call is not a preamble.
+- The rules do not ask the agent to repeat the plan map or label a turn as a step.
+- A sentence that carries one reasoning step may run past the cap.
 
 ## Verify
 

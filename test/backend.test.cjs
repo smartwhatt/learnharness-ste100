@@ -91,6 +91,11 @@ test("scores match the reference linter on the same draft", () => {
   assert.equal(report.total, 3);
 });
 
+test("the standard gives the teaching method precedence", () => {
+  assert.match(plugin.WRITING_STANDARD, /follow the method/);
+  assert.match(plugin.WRITING_STANDARD, /govern wording only/);
+});
+
 test("a possessive is not a contraction", () => {
   const report = lint("The host's loader works. Don't skip it.", "flavored");
   assert.equal(report.violations.contraction, 1);
